@@ -24,3 +24,6 @@ benchd-mcp = "benchd_service.cli:main_benchd_mcp"
 
 [tool.setuptools.packages.find]
 include = ["benchd_service*"]
+
+[tool.setuptools.package-data]
+benchd_service = ["profiles/*.json"]
