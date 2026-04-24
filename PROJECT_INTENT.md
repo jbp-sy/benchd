@@ -1,8 +1,8 @@
 # Project Intent: benchd
 
-Run bench capabilities as a deployable daemon with intent-level scenario execution and study orchestration.
+Run bench capabilities as a deployable instrument daemon.
 
 - Canonical command plane: HTTP/JSON
 - Telemetry plane: gRPC stream + MQTT
-- Scenario contract: intent-level YAML
-- Analysis contract: study sidecar outputs (JSON/CSV/HTML)
+- Scope: instrument detection, capability resolution, and instrument actions only
+- Non-scope: scenario orchestration and post-capture analytics

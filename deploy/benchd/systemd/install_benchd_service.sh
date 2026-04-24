@@ -14,16 +14,17 @@ if [ "${EUID:-$(id -u)}" -ne 0 ]; then
 fi
 
 if ! id -u bench >/dev/null 2>&1; then
-  useradd --system --home-dir /opt/hardware-tools --shell /usr/sbin/nologin bench
+  useradd --system --home-dir /opt/benchd --shell /usr/sbin/nologin bench
 fi
 
 mkdir -p /opt
-if [ ! -d /opt/hardware-tools ]; then
-  cp -R "$REPO_ROOT" /opt/hardware-tools
+if [ ! -d /opt/benchd ]; then
+  cp -R "$REPO_ROOT" /opt/benchd
 fi
 
 mkdir -p /var/lib/benchd/artifacts
 chown -R bench:bench /var/lib/benchd
+chown -R bench:bench /opt/benchd
 
 cp "$SERVICE_SRC" "$SERVICE_DST"
 if [ ! -f "$ENV_DST" ]; then

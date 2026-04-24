@@ -7,9 +7,9 @@ Wants=network-online.target
 Type=simple
 User=bench
 Group=bench
-WorkingDirectory=/opt/hardware-tools
+WorkingDirectory=/opt/benchd
 EnvironmentFile=/etc/default/benchd
-ExecStart=/opt/hardware-tools/.venv/bin/hardware-tools benchd \
+ExecStart=/opt/benchd/.venv/bin/benchd \
   --host ${BENCHD_HTTP_HOST} \
   --port ${BENCHD_HTTP_PORT} \
   --profile ${BENCHD_PROFILE} \

@@ -22,6 +22,8 @@ services:
       - 127.0.0.1
       - --port
       - "8787"
+      - --output-dir
+      - /artifacts
       - --grpc-host
       - 127.0.0.1
       - --grpc-port

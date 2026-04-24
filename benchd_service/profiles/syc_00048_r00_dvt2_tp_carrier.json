@@ -1,0 +1,36 @@
+{
+  "profile_id": "syc-00048-r00-dvt2-carrier-v1",
+  "board": "esp-rs/esp-rust-board (ESP32-C3)",
+  "carrier": "SYC-00048-R00 Halo universal board, DVT2, test point carrier",
+  "capture_defaults": {
+    "saleae_logic2": {
+      "host": "127.0.0.1",
+      "port": 10430,
+      "auto_start_application": true,
+      "startup_timeout_s": 20.0,
+      "sample_rate_hz": 781250,
+      "digital_channels": [],
+      "analog_channels": {
+        "vbat": 0,
+        "vsys": 1,
+        "vcap": 3
+      }
+    }
+  },
+  "mapping": [
+    {"signal":"s_capacitor","carrier_header":"J2","carrier_pin":1,"net":"S_CAPACITOR","owner":"saleae","direction":"analog_in","esp32_gpio":null,"notes":"Do not drive directly from ESP32."},
+    {"signal":"led_blue_pwm","carrier_header":"J2","carrier_pin":2,"net":"LED_BLUE_PWM","owner":"esp32","direction":"digital_in","esp32_gpio":1,"notes":"Status observation input."},
+    {"signal":"button","carrier_header":"J2","carrier_pin":3,"net":"BUTTON","owner":"esp32","direction":"digital_out","esp32_gpio":5,"notes":"Button emulation pulse."},
+    {"signal":"led_red_pwm","carrier_header":"J2","carrier_pin":4,"net":"LED_RED_PWM","owner":"esp32","direction":"digital_in","esp32_gpio":0,"notes":"Status observation input."},
+    {"signal":"gp45_tst_cmd","carrier_header":"J2","carrier_pin":5,"net":"GP45_TST_CMD","owner":"esp32","direction":"digital_out","esp32_gpio":7,"notes":"Test command control."},
+    {"signal":"led_green_pwm","carrier_header":"J2","carrier_pin":6,"net":"LED_GREEN_PWM","owner":"esp32","direction":"digital_in","esp32_gpio":2,"notes":"Status observation input."},
+    {"signal":"cap_status","carrier_header":"J2","carrier_pin":7,"net":"CAP_STATUS","owner":"esp32","direction":"digital_in","esp32_gpio":3,"notes":"Cap status readback."},
+    {"signal":"gnd_1","carrier_header":"J2","carrier_pin":8,"net":"GND","owner":"esp32","direction":"ground","esp32_gpio":null,"notes":"Common ground required."},
+    {"signal":"reset_n","carrier_header":"J2","carrier_pin":9,"net":"~RESET","owner":"esp32","direction":"digital_out","esp32_gpio":4,"notes":"Active-low reset pulse."},
+    {"signal":"gnd_2","carrier_header":"J2","carrier_pin":10,"net":"GND","owner":"esp32","direction":"ground","esp32_gpio":null,"notes":"Optional extra ground return."},
+    {"signal":"vbat","carrier_header":"J2","carrier_pin":11,"net":"VBAT","owner":"ppk2","direction":"analog_in","esp32_gpio":null,"notes":"Do not drive directly from ESP32."},
+    {"signal":"vsys","carrier_header":"J2","carrier_pin":12,"net":"VSYS","owner":"saleae","direction":"analog_in","esp32_gpio":null,"notes":"Do not drive directly from ESP32."},
+    {"signal":"uart0_tx_prot","carrier_header":"J2","carrier_pin":13,"net":"UART0_TX_PROT","owner":"esp32_uart","direction":"uart_rx","esp32_gpio":20,"notes":"Connect to ESP32 UART RX."},
+    {"signal":"uart0_rx_prot","carrier_header":"J2","carrier_pin":14,"net":"UART0_RX_PROT","owner":"esp32_uart","direction":"uart_tx","esp32_gpio":21,"notes":"Connect to ESP32 UART TX."}
+  ]
+}

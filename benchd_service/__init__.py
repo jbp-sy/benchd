@@ -1,3 +1,3 @@
-"""Benchd service wrapper package."""
+"""Benchd instrument service package."""
 
 __all__ = []

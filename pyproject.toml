@@ -4,12 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "benchd-service"
-version = "0.1.0"
+version = "0.2.0"
 description = "Dedicated benchd service package for bench capability runtime and deployment"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-  "hardware-tools[benchd,benchd-mcp]>=0.1.0",
+  "hardware-tools[halo-board-workbench]>=0.1.0",
+  "fastmcp>=2.0",
+  "grpcio>=1.76.0",
+  "paho-mqtt>=2.1.0",
 ]
 
 [project.scripts]
