@@ -5,8 +5,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from hardware_tools.benches.halo_board_workbench.automated_bench import HaloAutomatedBench
-from hardware_tools.benches.halo_board_workbench.device import HaloBoardWorkbench, WorkbenchProfile, load_profile
+from benchd_service.halo_board_workbench.automated_bench import HaloAutomatedBench
+from benchd_service.halo_board_workbench.device import HaloBoardWorkbench, WorkbenchProfile, load_profile
 
 from .capture_backends import Ppk2CurrentCaptureBackend, SaleaeLogic2CaptureBackend
 from .events import EventBus
@@ -165,7 +165,7 @@ class BenchCapabilityRuntime:
         if ppk2_port is None:
             raise RuntimeError("No PPK2 detected for power/capture operations")
 
-        from hardware_tools.interfaces.ppk2 import PowerProfilerKit2
+        from benchd_service.interfaces.ppk2 import PowerProfilerKit2
 
         device = PowerProfilerKit2(port=ppk2_port)
         device.get_metadata()
@@ -202,7 +202,7 @@ class BenchCapabilityRuntime:
                 result = self._ensure_workbench().gp(gpio).set(value)
                 response = {"ok": True, "action": action, "gpio": gpio, "value": value, "result": result}
             elif action == "power.source_set":
-                from hardware_tools.interfaces.ppk2 import PowerMode
+                from benchd_service.interfaces.ppk2 import PowerMode
 
                 ppk2 = self._ensure_ppk2()
                 voltage_mv = body.get("voltage_mv")

@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from hardware_tools.saleae_runtime import (
+from benchd_service.saleae_runtime import (
     connect_saleae_manager,
     make_timed_capture_mode,
     negotiate_analog_sample_rate,
@@ -382,7 +382,7 @@ class Ppk2CurrentCaptureBackend(CaptureBackend):
 
     def _connect_device(self) -> tuple[Any, Any]:
         try:
-            from hardware_tools.interfaces.ppk2 import PowerProfilerKit2
+            from benchd_service.interfaces.ppk2 import PowerProfilerKit2
         except Exception as exc:  # pragma: no cover
             raise RuntimeError(f"PPK2 support unavailable: {exc}") from exc
 
@@ -464,7 +464,7 @@ class Ppk2CurrentCaptureBackend(CaptureBackend):
 
     def start(self, *, total_duration_s: float) -> None:
         try:
-            from hardware_tools.interfaces.ppk2 import PowerMode
+            from benchd_service.interfaces.ppk2 import PowerMode
         except Exception as exc:  # pragma: no cover
             raise RuntimeError(f"PPK2 support unavailable: {exc}") from exc
 

@@ -26,4 +26,3 @@ It does not own scenario execution or study/analysis pipelines.
 - Default bind is local-only (`127.0.0.1`).
 - Daemon lifecycle is built in (`--daemon`, `--status`, `--stop`).
 - Deployment assets are provided under `deploy/benchd/` for `systemd` and Docker.
-- Current runtime reuses `hardware-tools` instrument interface modules for ESP32/PPK2/Saleae integration.
