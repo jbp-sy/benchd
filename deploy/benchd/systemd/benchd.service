@@ -1,0 +1,35 @@
+[Unit]
+Description=Halo Bench Capability Service (benchd)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=bench
+Group=bench
+WorkingDirectory=/opt/hardware-tools
+EnvironmentFile=/etc/default/benchd
+ExecStart=/opt/hardware-tools/.venv/bin/hardware-tools benchd \
+  --host ${BENCHD_HTTP_HOST} \
+  --port ${BENCHD_HTTP_PORT} \
+  --profile ${BENCHD_PROFILE} \
+  --output-dir ${BENCHD_OUTPUT_DIR} \
+  --saleae-host ${BENCHD_SALEAE_HOST} \
+  --saleae-port ${BENCHD_SALEAE_PORT} \
+  --grpc-host ${BENCHD_GRPC_HOST} \
+  --grpc-port ${BENCHD_GRPC_PORT} \
+  --mqtt-host ${BENCHD_MQTT_HOST} \
+  --mqtt-port ${BENCHD_MQTT_PORT} \
+  --mqtt-topic-prefix ${BENCHD_MQTT_TOPIC_PREFIX}
+Restart=always
+RestartSec=2
+KillSignal=SIGINT
+TimeoutStopSec=15
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=${BENCHD_OUTPUT_DIR}
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,31 @@
+services:
+  benchd:
+    build:
+      context: ../../..
+      dockerfile: deploy/benchd/docker/Dockerfile
+    container_name: benchd
+    # Host networking keeps localhost semantics for Saleae/host tools.
+    network_mode: host
+    # USB-backed benches usually require privileged mode + device access.
+    privileged: true
+    restart: unless-stopped
+    environment:
+      BENCHD_OUTPUT_DIR: /artifacts
+    volumes:
+      - benchd_artifacts:/artifacts
+      # Optional: mount host USB bus for dynamic device discovery.
+      - /dev/bus/usb:/dev/bus/usb
+      # Optional: mount serial devices directly (examples).
+      - /dev:/dev
+    command:
+      - --host
+      - 127.0.0.1
+      - --port
+      - "8787"
+      - --grpc-host
+      - 127.0.0.1
+      - --grpc-port
+      - "8788"
+
+volumes:
+  benchd_artifacts:

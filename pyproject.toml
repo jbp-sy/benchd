@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "benchd-service"
+version = "0.1.0"
+description = "Dedicated benchd service package for bench capability runtime and deployment"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "hardware-tools[benchd,benchd-mcp]>=0.1.0",
+]
+
+[project.scripts]
+benchd = "benchd_service.cli:main_benchd"
+benchd-mcp = "benchd_service.cli:main_benchd_mcp"
+
+[tool.setuptools.packages.find]
+include = ["benchd_service*"]
