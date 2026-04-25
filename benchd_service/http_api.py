@@ -4,7 +4,7 @@ import json
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 from .service import BenchService
 from .versioning import BENCHD_API_VERSION, BENCHD_CLIENT_COMPAT
@@ -42,9 +42,20 @@ class BenchdRequestHandler(BaseHTTPRequestHandler):
     def _write_error(self, status: HTTPStatus, code: str, message: str) -> None:
         self._write_json(status, {"error": {"code": code, "message": message}})
 
+    def _parsed_url(self):
+        return urlparse(self.path)
+
     def _path_parts(self) -> list[str]:
-        path = urlparse(self.path).path
+        path = self._parsed_url().path
         return [part for part in path.split("/") if part]
+
+    def _query_bool(self, key: str, *, default: bool = False) -> bool:
+        parsed = self._parsed_url()
+        values = parse_qs(parsed.query).get(key, [])
+        if not values:
+            return default
+        value = str(values[-1]).strip().lower()
+        return value in {"1", "true", "yes", "y", "on"}
 
     def do_GET(self) -> None:  # noqa: N802
         try:
@@ -71,6 +82,13 @@ class BenchdRequestHandler(BaseHTTPRequestHandler):
             if parts == ["v1", "instruments"]:
                 self._write_json(HTTPStatus.OK, self.server.service.get_instruments(refresh=False))
                 return
+            if parts == ["v1", "capabilities"]:
+                refresh = self._query_bool("refresh", default=False)
+                self._write_json(HTTPStatus.OK, self.server.service.get_capabilities(refresh=refresh))
+                return
+            if parts == ["v1", "endpoints"]:
+                self._write_json(HTTPStatus.OK, self.server.service.get_endpoints())
+                return
 
             self._write_error(HTTPStatus.NOT_FOUND, "not_found", f"unknown route: {self.path}")
         except KeyError as exc:
@@ -87,6 +105,19 @@ class BenchdRequestHandler(BaseHTTPRequestHandler):
 
             if parts == ["v1", "instruments", "refresh"]:
                 self._write_json(HTTPStatus.OK, self.server.service.refresh_instruments())
+                return
+            if parts == ["v1", "disconnect"]:
+                targets = body.get("targets")
+                if targets is None:
+                    parsed_targets = None
+                elif isinstance(targets, list):
+                    parsed_targets = [str(item) for item in targets]
+                else:
+                    raise ValueError("targets must be a list of strings")
+                self._write_json(
+                    HTTPStatus.OK,
+                    self.server.service.disconnect(targets=parsed_targets, force=bool(body.get("force", False))),
+                )
                 return
             if len(parts) == 3 and parts[:2] == ["v1", "actions"]:
                 action = parts[2]

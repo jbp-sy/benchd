@@ -18,6 +18,20 @@ class _FakeRuntime:
             "refresh": refresh,
         }
 
+    def get_capabilities(self, *, refresh: bool = False):
+        return {
+            "capabilities": {
+                "uut.reset": {"available": True, "connected": False, "required_instrument": "esp32_bridge"},
+            },
+            "refresh": refresh,
+        }
+
+    def get_endpoints(self):
+        return {"endpoints": [{"method": "GET", "path": "/v1/capabilities"}], "actions": []}
+
+    def disconnect(self, targets=None, force=False):
+        return {"ok": True, "targets": list(targets or ["esp32", "ppk2"]), "force": bool(force)}
+
     def invoke_action(self, action: str, payload: dict | None = None):
         return {"ok": True, "action": action, "payload": payload or {}}
 
@@ -39,6 +53,16 @@ def test_http_api_routes() -> None:
 
         instruments = client.detect(refresh=False)
         assert instruments["detection"]["esp32_available"] is True
+
+        capabilities = client.capabilities(refresh=True)
+        assert capabilities["capabilities"]["uut.reset"]["available"] is True
+
+        endpoints = client.endpoints()
+        assert endpoints["endpoints"][0]["path"] == "/v1/capabilities"
+
+        disconnect = client.disconnect(targets=["esp32"], force=True)
+        assert disconnect["ok"] is True
+        assert disconnect["force"] is True
 
         action = client.invoke_action("uut.reset", {"duration_ms": 90})
         assert action["ok"] is True

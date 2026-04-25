@@ -76,6 +76,22 @@ class BenchdHttpClient:
             return self._request_json("POST", "/v1/instruments/refresh", payload={})
         return self._request_json("GET", "/v1/instruments")
 
+    def capabilities(self, *, refresh: bool = False) -> dict[str, Any]:
+        self._ensure_compat()
+        suffix = "?refresh=true" if refresh else ""
+        return self._request_json("GET", f"/v1/capabilities{suffix}")
+
+    def endpoints(self) -> dict[str, Any]:
+        self._ensure_compat()
+        return self._request_json("GET", "/v1/endpoints")
+
+    def disconnect(self, *, targets: list[str] | None = None, force: bool = False) -> dict[str, Any]:
+        self._ensure_compat()
+        payload: dict[str, Any] = {"force": bool(force)}
+        if targets is not None:
+            payload["targets"] = [str(item) for item in targets]
+        return self._request_json("POST", "/v1/disconnect", payload=payload)
+
     def invoke_action(self, action: str, payload: dict[str, Any] | None = None) -> dict[str, Any]:
         self._ensure_compat()
         quoted = parse.quote(action, safe="")

@@ -21,6 +21,7 @@ dependencies = [
 [project.scripts]
 benchd = "benchd_service.cli:main_benchd"
 benchd-mcp = "benchd_service.cli:main_benchd_mcp"
+benchd-client = "benchd_service.cli:main_benchd_client"
 
 [tool.setuptools.packages.find]
 include = ["benchd_service*"]

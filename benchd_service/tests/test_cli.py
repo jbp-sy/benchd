@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import json
+
 import pytest
 
-from benchd_service.cli import build_benchd_mcp_parser, build_benchd_parser
+from benchd_service import cli
+from benchd_service.cli import build_benchd_client_parser, build_benchd_mcp_parser, build_benchd_parser
 
 
 def test_benchd_parser_defaults() -> None:
@@ -57,3 +60,35 @@ def test_benchd_mcp_defaults() -> None:
     parser = build_benchd_mcp_parser()
     args = parser.parse_args([])
     assert args.benchd_url == "http://127.0.0.1:8787"
+
+
+def test_benchd_client_parser_defaults() -> None:
+    parser = build_benchd_client_parser()
+    args = parser.parse_args(["capabilities"])
+    assert args.benchd_url == "http://127.0.0.1:8787"
+    assert args.command == "capabilities"
+    assert args.refresh is False
+
+
+class _FakeHttpClient:
+    def __init__(self, *args, **kwargs):
+        return
+
+    def capabilities(self, *, refresh: bool = False):
+        return {"kind": "capabilities", "refresh": bool(refresh)}
+
+    def endpoints(self):
+        return {"kind": "endpoints"}
+
+    def disconnect(self, *, targets=None, force=False):
+        return {"kind": "disconnect", "targets": targets, "force": bool(force)}
+
+
+def test_benchd_client_disconnect_command(monkeypatch, capsys: pytest.CaptureFixture[str]) -> None:
+    monkeypatch.setattr(cli, "BenchdHttpClient", _FakeHttpClient)
+    exit_code = cli.main_benchd_client(["disconnect", "--target", "esp32", "--force"])
+    assert exit_code == 0
+    payload = json.loads(capsys.readouterr().out.strip())
+    assert payload["kind"] == "disconnect"
+    assert payload["targets"] == ["esp32"]
+    assert payload["force"] is True

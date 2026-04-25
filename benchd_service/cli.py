@@ -8,8 +8,10 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from typing import Any
 
 from .capabilities import BenchCapabilityRuntime
+from .client import BenchdHttpClient
 from .events import EventBus
 from .grpc_telemetry import GrpcTelemetryServer
 from .http_api import BenchdHttpServer
@@ -20,6 +22,10 @@ from .service import BenchService
 
 def _print_event(step: str, **payload: object) -> None:
     print(json.dumps({"step": step, **payload}, sort_keys=True))
+
+
+def _print_json(payload: dict[str, Any]) -> None:
+    print(json.dumps(payload, sort_keys=True))
 
 
 def _is_pid_running(pid: int) -> bool:
@@ -282,6 +288,26 @@ def _run_benchd_mcp(args: argparse.Namespace) -> int:
     return 0
 
 
+def _run_benchd_client(args: argparse.Namespace) -> int:
+    client = BenchdHttpClient(base_url=args.benchd_url)
+    try:
+        if args.command == "capabilities":
+            _print_json(client.capabilities(refresh=bool(args.refresh)))
+            return 0
+        if args.command == "endpoints":
+            _print_json(client.endpoints())
+            return 0
+        if args.command == "disconnect":
+            _print_json(client.disconnect(targets=args.target or None, force=bool(args.force)))
+            return 0
+    except RuntimeError as exc:
+        _print_event("error", code="request_failed", message=str(exc))
+        return 2
+
+    _print_event("error", code="invalid_command", message=f"unsupported benchd-client command: {args.command}")
+    return 2
+
+
 def build_benchd_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="benchd",
@@ -348,6 +374,34 @@ def build_benchd_mcp_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def build_benchd_client_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="benchd-client",
+        description="Call the benchd HTTP control-plane for capability and endpoint introspection.",
+        formatter_class=argparse.ArgumentDefaultsHelpFormatter,
+    )
+    parser.add_argument("--benchd-url", default="http://127.0.0.1:8787", help="Base URL for benchd HTTP API")
+
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    capabilities_parser = subparsers.add_parser("capabilities", help="Fetch capability metadata")
+    capabilities_parser.add_argument("--refresh", action="store_true", default=False, help="Force capability refresh before response")
+
+    subparsers.add_parser("endpoints", help="Fetch endpoint catalog")
+
+    disconnect_parser = subparsers.add_parser("disconnect", help="Disconnect instruments/capture sessions")
+    disconnect_parser.add_argument(
+        "--target",
+        action="append",
+        choices=["esp32", "ppk2", "captures"],
+        default=[],
+        help="Disconnect target (repeatable)",
+    )
+    disconnect_parser.add_argument("--force", action="store_true", default=False, help="Force stop blocking captures")
+
+    return parser
+
+
 def main_benchd(argv: list[str] | None = None) -> int:
     parser = build_benchd_parser()
     args = parser.parse_args(argv)
@@ -359,3 +413,8 @@ def main_benchd_mcp(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     return _run_benchd_mcp(args)
 
+
+def main_benchd_client(argv: list[str] | None = None) -> int:
+    parser = build_benchd_client_parser()
+    args = parser.parse_args(argv)
+    return _run_benchd_client(args)
