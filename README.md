@@ -2,6 +2,8 @@
 
 Dedicated repository for bench instrument capability service packaging and deployment.
 
+Current release: `0.3.0` (2026-04-28).
+
 `benchd` is instrument-only:
 - Detect instruments and expose capability status.
 - Execute instrument-level actions.
@@ -37,7 +39,7 @@ Compatibility note: legacy instrument routes are retained (`/v1/instruments`, `/
 
 ## ESP32 Upstream Updates
 
-`benchd` now tracks `esp32-mcp-io-extender` at commit `13c3635952907346d4eb08b5dab17d8d2e80c1f3` and picks up:
+`benchd` now tracks `esp32-mcp-io-extender` at commit `5f5e02fbc739b89b86bccbde315b4f2f1e277ee6` and picks up:
 - Protocol-aware serial discovery improvements used by benchd detection paths.
 - Improved reconnect/probe behavior in the bridge transport layer.
 - New host UART PTY lifecycle tooling in upstream CLI (`esp32mcpio uart pty start|status|stop`) for UART bridging workflows outside the benchd API.
@@ -79,3 +81,4 @@ benchd-client disconnect --target ppk2 --force
 - Default bind is local-only (`127.0.0.1`).
 - Daemon lifecycle is built in (`--daemon`, `--status`, `--stop`).
 - Deployment assets are provided under `deploy/benchd/` for `systemd` and Docker.
+- See `CHANGELOG.md` for versioned release history.
