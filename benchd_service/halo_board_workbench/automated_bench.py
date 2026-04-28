@@ -93,10 +93,20 @@ class HaloAutomatedBench:
         notes: list[str] = []
 
         esp32_candidates: list[str] = []
+        protocol_esp32_candidates: list[str] = []
         try:
             from benchd_service.interfaces.esp32_gpio.device import EspGpioBridge
 
             esp32_candidates = [candidate.device for candidate in EspGpioBridge.list_candidate_ports()]
+            try:
+                detected = EspGpioBridge.list_devices(probe=True)
+                protocol_esp32_candidates = [
+                    str(device.device)
+                    for device in detected
+                    if bool(getattr(device, "is_protocol_device", False)) and str(getattr(device, "device", "")).strip()
+                ]
+            except Exception as exc:
+                notes.append(f"esp32 protocol probe list unavailable: {exc}")
         except Exception as exc:  # pragma: no cover
             notes.append(f"esp32 detection unavailable: {exc}")
 
@@ -150,10 +160,16 @@ class HaloAutomatedBench:
 
         stlink_probe_serials: list[str] = []
 
-        selected_esp32 = esp32_port if esp32_port else (esp32_candidates[0] if esp32_candidates else None)
+        selected_esp32 = esp32_port if esp32_port else (
+            protocol_esp32_candidates[0]
+            if protocol_esp32_candidates
+            else (esp32_candidates[0] if esp32_candidates else None)
+        )
         selected_ppk2 = ppk2_port if ppk2_port else (ppk2_candidates[0] if ppk2_candidates else None)
         esp32_probe_ok = False
-        if selected_esp32 is not None:
+        if selected_esp32 is not None and selected_esp32 in protocol_esp32_candidates:
+            esp32_probe_ok = True
+        elif selected_esp32 is not None:
             try:
                 from benchd_service.interfaces.esp32_gpio.device import EspGpioBridge, SerialConfig
 

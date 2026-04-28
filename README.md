@@ -33,6 +33,14 @@ Compatibility note: legacy instrument routes are retained (`/v1/instruments`, `/
 - If cached detection says a required ESP32/PPK2 capability is unavailable, benchd forces a fresh detect pass before connect attempt.
 - Metadata endpoints (`/v1/capabilities`, `/v1/endpoints`) are read-only and do not trigger auto-connect.
 - Disconnect is manual only in this release (no idle auto-disconnect policy).
+- ESP32 detection now prefers protocol-confirmed devices (via upstream `list_devices(probe=True)`) before falling back to descriptor-only candidates.
+
+## ESP32 Upstream Updates
+
+`benchd` now tracks `esp32-mcp-io-extender` at commit `13c3635952907346d4eb08b5dab17d8d2e80c1f3` and picks up:
+- Protocol-aware serial discovery improvements used by benchd detection paths.
+- Improved reconnect/probe behavior in the bridge transport layer.
+- New host UART PTY lifecycle tooling in upstream CLI (`esp32mcpio uart pty start|status|stop`) for UART bridging workflows outside the benchd API.
 
 ## Examples
 

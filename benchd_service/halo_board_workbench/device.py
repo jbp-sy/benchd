@@ -91,7 +91,7 @@ class HaloBoardWorkbench:
         return GpioPinHandle(self.bridge, resolved, self._call_bridge)
 
     def _bridge_port(self) -> str | None:
-        serial_config = getattr(self.bridge, "serial_config", None)
+        serial_config = getattr(self.bridge, "serial_config", None) or getattr(self.bridge, "config", None)
         port = getattr(serial_config, "port", None)
         if port:
             return str(port)
@@ -113,13 +113,14 @@ class HaloBoardWorkbench:
 
     @staticmethod
     def _clone_serial_config_with_port(serial_config: Any, port: str, *, auto_port: bool) -> SerialConfig:
+        source = serial_config or object()
         return SerialConfig(
             port=port,
-            baudrate=int(getattr(serial_config, "baudrate", 115200)),
-            timeout=float(getattr(serial_config, "timeout", 2.0)),
-            boot_wait_s=float(getattr(serial_config, "boot_wait_s", 0.8)),
-            reconnect_retries=int(getattr(serial_config, "reconnect_retries", 2)),
-            reconnect_backoff_s=float(getattr(serial_config, "reconnect_backoff_s", 0.25)),
+            baudrate=int(getattr(source, "baudrate", 115200)),
+            timeout=float(getattr(source, "timeout", 2.0)),
+            boot_wait_s=float(getattr(source, "boot_wait_s", 0.8)),
+            reconnect_retries=int(getattr(source, "reconnect_retries", 2)),
+            reconnect_backoff_s=float(getattr(source, "reconnect_backoff_s", 0.25)),
             auto_port=bool(auto_port),
         )
 
@@ -179,7 +180,7 @@ class HaloBoardWorkbench:
         return self._call_bridge("uart_read", max_bytes=max_bytes, timeout_ms=timeout_ms)
 
     def connect(self) -> None:
-        serial_config = getattr(self.bridge, "serial_config", None)
+        serial_config = getattr(self.bridge, "serial_config", None) or getattr(self.bridge, "config", None)
         had_explicit_port = bool(str(getattr(serial_config, "port", "") or "").strip())
         first_exc: Exception | None = None
         try:
