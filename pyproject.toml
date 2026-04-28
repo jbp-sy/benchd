@@ -9,7 +9,7 @@ description = "Dedicated benchd service package for bench capability runtime and
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-  "esp32-mcp-io-extender @ git+https://github.com/jbp-sy/esp32-mcp-io-extender.git@13c3635952907346d4eb08b5dab17d8d2e80c1f3",
+  "esp32-mcp-io-extender @ git+https://github.com/jbp-sy/esp32-mcp-io-extender.git@5f5e02fbc739b89b86bccbde315b4f2f1e277ee6",
   "pyserial>=3.5",
   "logic2-automation>=1.0.11",
   "pyjoulescope_driver>=1.12",
