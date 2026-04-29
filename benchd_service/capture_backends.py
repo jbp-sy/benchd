@@ -382,7 +382,7 @@ class Ppk2CurrentCaptureBackend(CaptureBackend):
 
     def _connect_device(self) -> tuple[Any, Any]:
         try:
-            from benchd_service.interfaces.ppk2 import PowerProfilerKit2
+            from pyppk2 import PowerProfilerKit2
         except Exception as exc:  # pragma: no cover
             raise RuntimeError(f"PPK2 support unavailable: {exc}") from exc
 
@@ -464,7 +464,7 @@ class Ppk2CurrentCaptureBackend(CaptureBackend):
 
     def start(self, *, total_duration_s: float) -> None:
         try:
-            from benchd_service.interfaces.ppk2 import PowerMode
+            from pyppk2 import PowerMode
         except Exception as exc:  # pragma: no cover
             raise RuntimeError(f"PPK2 support unavailable: {exc}") from exc
 

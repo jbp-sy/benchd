@@ -112,7 +112,7 @@ class HaloAutomatedBench:
 
         ppk2_candidates: list[str] = []
         try:
-            from benchd_service.interfaces.ppk2 import PowerProfilerKit2
+            from pyppk2 import PowerProfilerKit2
 
             ppk2_candidates = [device.path for device in PowerProfilerKit2.list_devices()]
         except Exception as exc:  # pragma: no cover
@@ -256,7 +256,7 @@ class HaloAutomatedBench:
         )
         self._workbench.connect()
 
-        from benchd_service.interfaces.ppk2 import PowerProfilerKit2
+        from pyppk2 import PowerProfilerKit2
 
         self._ppk2 = PowerProfilerKit2(port=self.ppk2_port)
         self._ppk2.get_metadata()
@@ -286,7 +286,7 @@ class HaloAutomatedBench:
         return self._ppk2
 
     def power_on(self, *, voltage_mv: int = 3000) -> dict[str, Any]:
-        from benchd_service.interfaces.ppk2 import PowerMode
+        from pyppk2 import PowerMode
 
         self.ppk2.set_power_mode(PowerMode.SOURCE)
         self.ppk2.set_source_voltage(int(voltage_mv))

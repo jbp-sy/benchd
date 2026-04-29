@@ -4,13 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "benchd-service"
-version = "0.3.0"
+version = "0.4.0"
 description = "Dedicated benchd service package for bench capability runtime and deployment"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
   "esp32-mcp-io-extender @ git+https://github.com/jbp-sy/esp32-mcp-io-extender.git@5f5e02fbc739b89b86bccbde315b4f2f1e277ee6",
   "pyserial>=3.5",
+  "pyppk2==0.1.0",
   "logic2-automation>=1.0.11",
   "pyjoulescope_driver>=1.12",
   "fastmcp>=2.0",

@@ -82,3 +82,8 @@ benchd-client disconnect --target ppk2 --force
 - Daemon lifecycle is built in (`--daemon`, `--status`, `--stop`).
 - Deployment assets are provided under `deploy/benchd/` for `systemd` and Docker.
 - See `CHANGELOG.md` for versioned release history.
+
+## PPK2 Dependency
+
+`benchd-service` consumes PPK2 support from external `pyppk2==0.1.0`.
+PPK2 protocol implementation is no longer owned in this repository.
