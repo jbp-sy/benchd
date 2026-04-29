@@ -85,5 +85,5 @@ benchd-client disconnect --target ppk2 --force
 
 ## PPK2 Dependency
 
-`benchd-service` consumes PPK2 support from external `pyppk2==0.1.0`.
+`benchd-service` consumes PPK2 support from external `pyppk2 @ git+https://github.com/SafelyYou-Inc/pyppk2.git@v0.2.0`.
 PPK2 protocol implementation is no longer owned in this repository.

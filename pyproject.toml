@@ -11,7 +11,7 @@ requires-python = ">=3.10"
 dependencies = [
   "esp32-mcp-io-extender @ git+https://github.com/jbp-sy/esp32-mcp-io-extender.git@5f5e02fbc739b89b86bccbde315b4f2f1e277ee6",
   "pyserial>=3.5",
-  "pyppk2==0.1.0",
+  "pyppk2 @ git+https://github.com/SafelyYou-Inc/pyppk2.git@v0.2.0",
   "logic2-automation>=1.0.11",
   "pyjoulescope_driver>=1.12",
   "fastmcp>=2.0",
